@@ -4,84 +4,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075b3a">
-<title>AFROCHAINE Staff Verification Portal</title>
+<meta name="theme-color" content="#08783e">
+
+<title>Staff Identity Verification | ARNAUD AFROCHAINE</title>
 
 <style>
+:root {
+  --green:#08783e;
+  --dark:#075b30;
+  --gold:#d4af37;
+  --light:#f4f7f5;
+  --border:#dce5de;
+}
+
 *{box-sizing:border-box}
+
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f1f5f2;
- color:#17251d;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#17231b;
 }
+
 header{
- background:#075b3a;
- color:white;
- text-align:center;
- padding:30px 15px;
- border-bottom:5px solid #d5ae42;
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:25px 14px;
+  border-bottom:4px solid var(--gold);
 }
-.logo{
- font-size:28px;
- font-weight:bold;
- letter-spacing:1px;
+
+header h1{
+  margin:0 0 8px;
+  font-size:21px;
 }
-header p{color:#f2d98e;margin:8px 0}
-.container{
- max-width:650px;
- width:92%;
- margin:35px auto;
+
+header p{margin:5px 0}
+
+main{
+  max-width:600px;
+  margin:25px auto;
+  padding:0 14px;
 }
+
 .card{
- background:white;
- padding:25px;
- border-radius:14px;
- box-shadow:0 4px 18px #00000012;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 3px 12px rgba(0,0,0,.04);
 }
-h2{color:#075b3a}
-.description{
- color:#647269;
- line-height:1.6;
+
+h2{color:var(--dark);margin-top:0}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin:15px 0 6px;
 }
+
 input{
- width:100%;
- padding:15px;
- margin:15px 0;
- border:1px solid #cbd5ce;
- border-radius:8px;
- font-size:16px;
+  width:100%;
+  padding:13px;
+  border:1px solid #bdc9c0;
+  border-radius:7px;
+  font-size:16px;
 }
+
 button{
- width:100%;
- padding:15px;
- background:#075b3a;
- color:white;
- border:0;
- border-radius:8px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border:0;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:hover{background:#06482e}
-#result{
- margin-top:22px;
- line-height:1.6;
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
 }
+
 .notice{
- background:#fff8e6;
- border-left:4px solid #d5ae42;
- padding:13px;
- margin-top:22px;
- font-size:13px;
- line-height:1.5;
+  padding:13px;
+  border-radius:7px;
+  background:#e8f5ec;
+  color:#14532d;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
+
+.error{
+  background:#fdecec;
+  color:#8a1717;
+}
+
+.warning{
+  background:#fff4d6;
+  color:#6c5100;
+}
+
+.hidden{display:none!important}
+
+.staff-photo{
+  display:block;
+  width:135px;
+  height:135px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:15px auto;
+  border:3px solid var(--gold);
+  background:#eee;
+}
+
+.staff-details{
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  margin-top:15px;
+}
+
+.staff-details p{
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.status{
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:20px;
+  font-weight:bold;
+  background:#e8f5ec;
+  color:#14532d;
+}
+
+.status.inactive,
+.status.revoked,
+.status.suspended{
+  background:#fdecec;
+  color:#8a1717;
+}
+
+.status.pending{
+  background:#fff4d6;
+  color:#6c5100;
+}
+
+.small{
+  font-size:13px;
+  color:#66736b;
+  line-height:1.5;
+}
+
 footer{
- text-align:center;
- padding:25px 12px;
- color:#66736a;
- font-size:13px;
- line-height:1.7;
+  text-align:center;
+  padding:25px 12px;
+  color:#66736b;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 </style>
 </head>
@@ -89,85 +173,305 @@ footer{
 <body>
 
 <header>
-<div class="logo">ARNAUD AFROCHAINE</div>
-<strong>SYSTEM LTD</strong>
-<p>Staff Identity & Verification Portal</p>
+  <h1>ARNAUD AFROCHAINE SYSTEM LTD</h1>
+  <p>Official Staff Identity Verification</p>
+  <p>Where Trust Is Not Just Spoken. It Is Verified.</p>
 </header>
 
-<div class="container">
-<div class="card">
+<main>
 
-<h2>Verify Staff Identity</h2>
+<section class="card">
 
-<p class="description">
-Welcome to the official AFROCHAINE Staff Identity
-Verification Portal. Enter the staff identification
-number or open an individual verification link.
-</p>
+  <h2>Verify Staff Identity</h2>
 
-<input
-type="text"
-id="staffId"
-placeholder="Enter Staff ID e.g. AFS-0001">
+  <p class="small">
+    Enter the unique staff identity number printed on an
+    ARNAUD AFROCHAINE staff identification card.
+  </p>
 
-<button onclick="verifyStaff()">
-VERIFY STAFF
-</button>
+  <label for="staffId">Staff Identity Number</label>
 
-<div id="result" aria-live="polite"></div>
+  <input
+    id="staffId"
+    type="text"
+    maxlength="40"
+    placeholder="Example: AFS-2027-XXXXXXXX"
+    autocomplete="off"
+  >
 
-<div class="notice">
-<strong>Security Notice:</strong>
-A staff card alone does not establish unlimited
-authority to act for the company. Always confirm
-the holder's current appointment and delegated
-responsibilities.
-</div>
+  <button id="verifyButton">Verify Staff Identity</button>
 
-</div>
-</div>
+  <div id="message" class="notice hidden" role="status"></div>
+
+  <section id="result" class="hidden">
+
+    <div class="staff-details">
+
+      <h2>Staff Identity Record</h2>
+
+      <img
+        id="staffPhoto"
+        class="staff-photo hidden"
+        alt="Staff photograph"
+      >
+
+      <p><strong>Staff ID:</strong> <span id="resultId"></span></p>
+
+      <p><strong>Full Name:</strong> <span id="resultName"></span></p>
+
+      <p><strong>Position:</strong> <span id="resultPosition"></span></p>
+
+      <p><strong>Department:</strong> <span id="resultDepartment"></span></p>
+
+      <p>
+        <strong>Verification Status:</strong>
+        <span id="resultStatus" class="status"></span>
+      </p>
+
+    </div>
+
+    <div id="statusExplanation" class="notice warning"
+      style="margin-top:15px">
+    </div>
+
+  </section>
+
+</section>
+
+<section class="card" style="margin-top:18px">
+
+  <h2>Important Verification Notice</h2>
+
+  <p class="small">
+    This page checks the staff identity record maintained by
+    ARNAUD AFROCHAINE SYSTEM LTD.
+  </p>
+
+  <p class="small">
+    An Active status indicates that the identity record is currently
+    marked Active in the company's verification system.
+  </p>
+
+  <p class="small">
+    If a record is missing, suspended, revoked or pending,
+    contact ARNAUD AFROCHAINE through its official contact channels.
+  </p>
+
+  <p class="small">
+    This digital check does not independently establish the
+    identity of the person presenting the card.
+  </p>
+
+</section>
+
+</main>
 
 <footer>
-<strong>ARNAUD AFROCHAINE SYSTEM LTD</strong>
-<br>
-Where Trust Is Not Just Spoken. It Is Verified.
-<br>
-One Document. One Hash. One Truth.
-<br>
-www.arnaudafrochaine.com
+  ARNAUD AFROCHAINE SYSTEM LTD<br>
+  info@arnaudafrochaine.com<br>
+  https://arnaudafrochaine.com
 </footer>
 
-<script>
-const params = new URLSearchParams(window.location.search);
-const linkedId = params.get("id");
+<script type="module">
 
-if(linkedId){
- document.getElementById("staffId").value =
- linkedId.toUpperCase();
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+  getFunctions,
+  httpsCallable
+} from
+  "https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCLMfQDqre6dKiMX1YIbFMeCkK20RLsXfQ",
+  authDomain: "arnaud-document-trust.firebaseapp.com",
+  projectId: "arnaud-document-trust",
+  storageBucket: "arnaud-document-trust.firebasestorage.app",
+  messagingSenderId: "96008667746",
+  appId: "1:96008667746:web:63a6badb04fb996219873b",
+  measurementId: "G-NYPH2RB851"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const functions = getFunctions(app, "us-central1");
+
+const getPublicStaffIdentity = httpsCallable(
+  functions,
+  "getPublicStaffIdentity"
+);
+
+const $ = id => document.getElementById(id);
+
+
+function showMessage(text, error = false) {
+  const box = $("message");
+
+  box.textContent = text;
+  box.classList.remove("hidden", "error");
+
+  if (error) {
+    box.classList.add("error");
+  }
 }
 
-function verifyStaff(){
 
- const id = document.getElementById("staffId")
- .value.trim().toUpperCase();
-
- const result = document.getElementById("result");
-
- if(!id){
-  result.innerHTML =
-  "<p>Please enter a staff identification number.</p>";
-  return;
- }
-
- result.innerHTML = `
- <div style="background:#fff4e5;padding:16px;
- border-radius:9px;border-left:4px solid #d5ae42">
- <strong>Verification system setup in progress</strong>
- <p>No connected staff record is available yet.
- Please contact AFROCHAINE for official confirmation.</p>
- <strong>Reference: ${id.replace(/[<>&"']/g,"")}</strong>
- </div>`;
+function hideResult() {
+  $("result").classList.add("hidden");
 }
+
+
+function showStatus(status) {
+
+  const badge = $("resultStatus");
+
+  badge.textContent = status;
+
+  badge.className = "status";
+
+  const normalized = String(status || "").toLowerCase();
+
+  if (normalized === "active") {
+    badge.textContent = "ACTIVE";
+    $("statusExplanation").textContent =
+      "This staff identity is currently marked ACTIVE in the official ARNAUD staff identity records.";
+
+  } else if (normalized === "pending") {
+    badge.classList.add("pending");
+    $("statusExplanation").textContent =
+      "This staff identity has been registered but has not yet been activated by authorised management.";
+
+  } else if (normalized === "suspended") {
+    badge.classList.add("suspended");
+    $("statusExplanation").textContent =
+      "This staff identity is currently SUSPENDED. Its active status has been withdrawn temporarily.";
+
+  } else if (normalized === "revoked") {
+    badge.classList.add("revoked");
+    $("statusExplanation").textContent =
+      "This staff identity has been REVOKED. Do not accept it as an active ARNAUD staff identity.";
+
+  } else {
+    badge.classList.add("inactive");
+    $("statusExplanation").textContent =
+      "This staff identity is not currently active. Contact ARNAUD management for confirmation.";
+  }
+}
+
+
+async function verifyStaff() {
+
+  const staffId = $("staffId").value.trim().toUpperCase();
+
+  hideResult();
+
+  if (!staffId) {
+    showMessage("Enter a staff identity number.", true);
+    return;
+  }
+
+  if (!/^AFS-\d{4}-[A-F0-9]{8}$/.test(staffId)) {
+    showMessage(
+      "The staff ID format is invalid. Check the number printed on the card.",
+      true
+    );
+    return;
+  }
+
+  const button = $("verifyButton");
+
+  button.disabled = true;
+  button.textContent = "Checking official records...";
+
+  try {
+
+    const response = await getPublicStaffIdentity({
+      staffId
+    });
+
+    const record = response.data || {};
+
+    if (!record.found) {
+      showMessage(
+        "No matching staff identity record was found in the ARNAUD verification system.",
+        true
+      );
+      return;
+    }
+
+    $("resultId").textContent = record.staffId || staffId;
+
+    $("resultName").textContent =
+      record.name || "Not available";
+
+    $("resultPosition").textContent =
+      record.position || "Not available";
+
+    $("resultDepartment").textContent =
+      record.department || "Not available";
+
+    const photo = $("staffPhoto");
+
+    photo.classList.add("hidden");
+    photo.removeAttribute("src");
+
+    if (
+      typeof record.photoUrl === "string" &&
+      /^https:\/\//i.test(record.photoUrl)
+    ) {
+      photo.src = record.photoUrl;
+
+      photo.onload = () => {
+        photo.classList.remove("hidden");
+      };
+    }
+
+    showStatus(record.status || "Unknown");
+
+    $("result").classList.remove("hidden");
+
+    showMessage(
+      "The staff identity record was successfully retrieved from the ARNAUD verification system."
+    );
+
+  } catch (error) {
+
+    showMessage(
+      "The verification service could not be reached. The Firebase function may not yet be deployed. Please try again later.",
+      true
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Verify Staff Identity";
+
+  }
+}
+
+
+$("verifyButton").addEventListener("click", verifyStaff);
+
+$("staffId").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    verifyStaff();
+  }
+});
+
+
+/* AUTOMATIC STAFF ID FROM QR LINK */
+
+const parameters = new URLSearchParams(window.location.search);
+
+const qrStaffId = parameters.get("id");
+
+if (qrStaffId) {
+  $("staffId").value = qrStaffId.toUpperCase();
+  verifyStaff();
+}
+
 </script>
 
 </body>
