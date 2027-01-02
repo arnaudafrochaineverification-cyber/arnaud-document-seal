@@ -231,3 +231,4 @@ const staffIdentity = require("./staffIdentity");
 
 exports.createStaffIdentity = staffIdentity.createStaffIdentity;
 exports.updateStaffIdentityStatus = staffIdentity.updateStaffIdentityStatus;
+exports.getPublicStaffIdentity = staffIdentity.getPublicStaffIdentity;
