@@ -32,10 +32,7 @@ function clean(value, max = 150) {
 // ==========================================
 
 exports.createStaffIdentity = onCall(
-  {
-    region: "us-central1",
-    maxInstances: 5
-  },
+  { region: "us-central1", maxInstances: 5 },
   async (request) => {
     requireCEO(request);
 
@@ -123,10 +120,7 @@ exports.createStaffIdentity = onCall(
 // ==========================================
 
 exports.updateStaffIdentityStatus = onCall(
-  {
-    region: "us-central1",
-    maxInstances: 5
-  },
+  { region: "us-central1", maxInstances: 5 },
   async (request) => {
     requireCEO(request);
 
@@ -182,11 +176,7 @@ exports.updateStaffIdentityStatus = onCall(
       createdAt: FieldValue.serverTimestamp()
     });
 
-    return {
-      success: true,
-      staffId,
-      status
-    };
+    return { success: true, staffId, status };
   }
 );
 
@@ -195,10 +185,7 @@ exports.updateStaffIdentityStatus = onCall(
 // ==========================================
 
 exports.getPublicStaffIdentity = onCall(
-  {
-    region: "us-central1",
-    maxInstances: 5
-  },
+  { region: "us-central1", maxInstances: 5 },
   async (request) => {
     const staffId = clean(request.data?.staffId, 40).toUpperCase();
 
@@ -209,11 +196,10 @@ exports.getPublicStaffIdentity = onCall(
       );
     }
 
-    const publicRef = db
+    const snapshot = await db
       .collection("publicStaffIdentities")
-      .doc(staffId);
-
-    const snapshot = await publicRef.get();
+      .doc(staffId)
+      .get();
 
     if (!snapshot.exists) {
       return {
@@ -236,6 +222,45 @@ exports.getPublicStaffIdentity = onCall(
         photoUrl: record.photoUrl || "",
         status: record.status
       }
+    };
+  }
+);
+
+// ==========================================
+// 4. CEO: LIST STAFF IDENTITIES
+// ==========================================
+
+exports.listStaffIdentities = onCall(
+  { region: "us-central1", maxInstances: 5 },
+  async (request) => {
+    requireCEO(request);
+
+    const snapshot = await db
+      .collection("staffIdentity")
+      .orderBy("createdAt", "desc")
+      .limit(100)
+      .get();
+
+    const staff = snapshot.docs.map((doc) => {
+      const record = doc.data();
+
+      return {
+        staffId: record.staffId,
+        name: record.name,
+        position: record.position,
+        department: record.department,
+        photoUrl: record.photoUrl || "",
+        status: record.status,
+        createdAt: record.createdAt
+          ? record.createdAt.toDate().toISOString()
+          : null
+      };
+    });
+
+    return {
+      success: true,
+      total: staff.length,
+      staff
     };
   }
 );
