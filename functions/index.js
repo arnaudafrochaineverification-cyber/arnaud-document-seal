@@ -78,44 +78,30 @@ exports.submitDirectorManagerApplication = onCall(
       country: cleanText(data.country, 100),
       state: cleanText(data.state, 100),
       residentialAddress: cleanText(data.residentialAddress, 500),
-
       idType: cleanText(data.idType, 100),
       idNumber: cleanText(data.idNumber, 150),
-
-      highestQualification: cleanText(
-        data.highestQualification, 150
-      ),
+      highestQualification: cleanText(data.highestQualification, 150),
       institution: cleanText(data.institution, 200),
       course: cleanText(data.course, 150),
       graduationYear: cleanText(data.graduationYear, 4),
-
       yearsExperience: cleanText(data.yearsExperience, 30),
       previousEmployer: cleanText(data.previousEmployer, 200),
       previousPosition: cleanText(data.previousPosition, 150),
       experienceDetails: cleanText(data.experienceDetails, 3000),
-
       branchCountry: cleanText(data.branchCountry, 100),
       branch: cleanText(data.branch, 150),
       branchAddress: cleanText(data.branchAddress, 500),
-
       guarantorName: cleanText(data.guarantorName, 150),
       guarantorPhone: cleanText(data.guarantorPhone, 40),
       guarantorEmail: cleanText(data.guarantorEmail, 254).toLowerCase(),
-      guarantorOccupation: cleanText(
-        data.guarantorOccupation, 150
-      ),
-      guarantorRelationship: cleanText(
-        data.guarantorRelationship, 100
-      ),
+      guarantorOccupation: cleanText(data.guarantorOccupation, 150),
+      guarantorRelationship: cleanText(data.guarantorRelationship, 100),
       guarantorAddress: cleanText(data.guarantorAddress, 500),
-
       reason: cleanText(data.reason, 3000),
       availability: cleanText(data.availability, 150),
-
       guarantorConsent: data.guarantorConsent === true,
       accuracyConsent: data.accuracyConsent === true,
       privacyConsent: data.privacyConsent === true,
-
       requestedRole: "directorManager",
       status: "Pending Approval",
       reviewNote: "",
@@ -232,3 +218,4 @@ const staffIdentity = require("./staffIdentity");
 exports.createStaffIdentity = staffIdentity.createStaffIdentity;
 exports.updateStaffIdentityStatus = staffIdentity.updateStaffIdentityStatus;
 exports.getPublicStaffIdentity = staffIdentity.getPublicStaffIdentity;
+exports.listStaffIdentities = staffIdentity.listStaffIdentities;
