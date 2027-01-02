@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b3a">
+<title>AFROCHAINE Staff Verification Portal</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f2;
+ color:#17251d;
+}
+header{
+ background:#075b3a;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ border-bottom:5px solid #d5ae42;
+}
+.logo{
+ font-size:28px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+header p{color:#f2d98e;margin:8px 0}
+.container{
+ max-width:650px;
+ width:92%;
+ margin:35px auto;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:14px;
+ box-shadow:0 4px 18px #00000012;
+}
+h2{color:#075b3a}
+.description{
+ color:#647269;
+ line-height:1.6;
+}
+input{
+ width:100%;
+ padding:15px;
+ margin:15px 0;
+ border:1px solid #cbd5ce;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ background:#075b3a;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#06482e}
+#result{
+ margin-top:22px;
+ line-height:1.6;
+}
+.notice{
+ background:#fff8e6;
+ border-left:4px solid #d5ae42;
+ padding:13px;
+ margin-top:22px;
+ font-size:13px;
+ line-height:1.5;
+}
+footer{
+ text-align:center;
+ padding:25px 12px;
+ color:#66736a;
+ font-size:13px;
+ line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">ARNAUD AFROCHAINE</div>
+<strong>SYSTEM LTD</strong>
+<p>Staff Identity & Verification Portal</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Verify Staff Identity</h2>
+
+<p class="description">
+Welcome to the official AFROCHAINE Staff Identity
+Verification Portal. Enter the staff identification
+number or open an individual verification link.
+</p>
+
+<input
+type="text"
+id="staffId"
+placeholder="Enter Staff ID e.g. AFS-0001">
+
+<button onclick="verifyStaff()">
+VERIFY STAFF
+</button>
+
+<div id="result" aria-live="polite"></div>
+
+<div class="notice">
+<strong>Security Notice:</strong>
+A staff card alone does not establish unlimited
+authority to act for the company. Always confirm
+the holder's current appointment and delegated
+responsibilities.
+</div>
+
+</div>
+</div>
+
+<footer>
+<strong>ARNAUD AFROCHAINE SYSTEM LTD</strong>
+<br>
+Where Trust Is Not Just Spoken. It Is Verified.
+<br>
+One Document. One Hash. One Truth.
+<br>
+www.arnaudafrochaine.com
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const linkedId = params.get("id");
+
+if(linkedId){
+ document.getElementById("staffId").value =
+ linkedId.toUpperCase();
+}
+
+function verifyStaff(){
+
+ const id = document.getElementById("staffId")
+ .value.trim().toUpperCase();
+
+ const result = document.getElementById("result");
+
+ if(!id){
+  result.innerHTML =
+  "<p>Please enter a staff identification number.</p>";
+  return;
+ }
+
+ result.innerHTML = `
+ <div style="background:#fff4e5;padding:16px;
+ border-radius:9px;border-left:4px solid #d5ae42">
+ <strong>Verification system setup in progress</strong>
+ <p>No connected staff record is available yet.
+ Please contact AFROCHAINE for official confirmation.</p>
+ <strong>Reference: ${id.replace(/[<>&"']/g,"")}</strong>
+ </div>`;
+}
+</script>
+
+</body>
+</html>
